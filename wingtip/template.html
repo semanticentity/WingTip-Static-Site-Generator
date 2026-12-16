@@ -662,13 +662,17 @@
     }
 
     .prev-next-nav {
-        position: fixed;
+        /* Stay visible while scrolling, but follow the document column
+           instead of spanning behind the pinned sidebars. */
+        position: sticky;
         bottom: 0;
-        left: 0;
-        right: 0;
+        max-width: var(--article-width);
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        overflow-wrap: anywhere;
         padding: 1rem;
         background-color: #161f27;
         border-top: 1px solid var(--border-color);
@@ -778,7 +782,7 @@
         position: fixed;
         right: 0;
         top: 50px;
-        width: 240px;
+        width: var(--toc-width);
         height: auto;
         min-height: calc(100vh - 50px);
         box-shadow: 2px 0 10px rgba(0,0,0,0.15);
@@ -791,13 +795,18 @@
       }
       #content-wrapper {
         margin-left: var(--sidebar-width);
+        margin-right: var(--toc-width);
+      }
+      .prev-next-nav {
+        padding-inline: 1rem 10px;
       }
       main {
         margin: 0 auto;
         margin-left: 0;
         padding-left: 1rem;
         padding-right: 10px;
-        width: calc(100vw - 240px - var(--sidebar-width, 0px));
+        width: auto;
+        max-width: var(--article-width);
       }
     }
     pre code.hljs {
@@ -814,6 +823,8 @@
       --nav-background: #161f27;
       --nav-text: #ffffff;
       --sidebar-width: 0px;
+      --toc-width: 240px;
+      --article-width: 800px;
     }
     /* Manual theme toggle must win over the OS preference */
     html.dark {
@@ -829,6 +840,7 @@
     @media (min-width: 1200px) {
       :root {
         --sidebar-width: 240px;
+        --article-width: 900px;
       }
       #slideout-nav {
         visibility: visible;
@@ -843,13 +855,11 @@
       body {
         max-width: none;
       }
-      #content-wrapper {
-        margin-left: var(--sidebar-width);
-        margin-right: 240px;
+      .prev-next-nav {
+        margin-inline: auto;
+        padding-inline: 2rem;
       }
       main {
-        width: auto;
-        max-width: 900px;
         margin: 0 auto;
         padding-left: 2rem;
         padding-right: 2rem;
